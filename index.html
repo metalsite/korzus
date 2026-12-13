@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>KORZUS — Guerreiros do Metal | Thrash Metal Brasileiro desde 1983</title>
+<meta name="description" content="Site de fã do Korzus: logo oficial, biografia, discografia completa com capas e tracklists, álbuns completos e videoclipes oficiais, história dos membros e o show em São Paulo com Slayer e Kreator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#111113;--panel:#161619;--panel2:#1d1d21;--ink:#ece7dd;--muted:#a49c8d;--red:#c1121f;--red2:#e5383b;--gold:#c9a227;--line:#2b2b30}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--red2)}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,11,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
+.nav{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:10px 20px;flex-wrap:wrap}
+.nav .brand img{height:38px;width:auto}
+.nav nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:.86rem;letter-spacing:.08em;color:var(--ink);text-decoration:none;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center;border:2px solid var(--red);border-radius:4px;background:rgba(193,18,31,.08);transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav a:focus-visible{background:var(--red);color:#fff}
+.nav nav a.destaque{border-color:var(--gold);background:rgba(201,162,39,.12);color:#f3d97b}
+.nav nav a.destaque:hover{background:var(--gold);color:#141005}
+.hero{padding:118px 0 0;text-align:center;background:radial-gradient(ellipse 90% 60% at 50% 0%,#2a0d10 0%,var(--bg) 65%)}
+.hero .logo{width:min(640px,88vw);margin:0 auto;filter:drop-shadow(0 6px 24px rgba(193,18,31,.45))}
+.hero .tag{font-family:'Metal Mania',cursive;font-size:clamp(1.3rem,3.4vw,2rem);color:var(--gold);letter-spacing:.06em;margin-top:6px}
+.hero p.sub{color:var(--muted);max-width:720px;margin:14px auto 0;padding:0 20px}
+.hero .foto{margin:30px auto 0;max-width:1180px;padding:0 20px}
+.hero .foto img{width:100%;border:1px solid var(--line);border-bottom:4px solid var(--red)}
+.hero .foto figcaption{color:var(--muted);font-size:.85rem;padding:10px 4px 0;text-align:left}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;margin:26px auto 0;max-width:900px;border:1px solid var(--line);background:var(--panel)}
+.stats div{flex:1 1 150px;padding:16px 10px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:'Oswald',sans-serif;font-size:1.7rem;color:var(--red2)}
+.stats span{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.showsp{margin:44px auto 0;max-width:1180px;padding:0 20px}
+.showsp .box{border:2px solid var(--gold);background:linear-gradient(135deg,#1c1503,#141114 55%);padding:26px 28px}
+.showsp h2{color:#f3d97b;font-size:clamp(1.4rem,3.4vw,2.1rem)}
+.showsp .bandas{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.showsp .bandas a,.showsp .bandas span{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;border:2px solid var(--red);border-radius:4px;padding:9px 18px;min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:none;background:rgba(193,18,31,.15)}
+.showsp .bandas a:hover{background:var(--red)}
+.showsp .bandas .aqui{border-color:var(--gold);background:rgba(201,162,39,.18);color:#f3d97b}
+.showsp p{color:#d8d2c4;max-width:820px}
+.horarios{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.horarios b{color:var(--red2)}
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:3px solid var(--red);padding-bottom:10px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.7rem,4.4vw,2.6rem)}
+.sec-head .n{font-family:'Metal Mania',cursive;color:var(--red2);font-size:1.5rem}
+.lead{color:#d8d2c4;max-width:860px}
+.lead p+p{margin-top:14px}
+.timeline{margin-top:30px;border-left:3px solid var(--line);padding-left:24px;display:grid;gap:20px;max-width:900px}
+.timeline div{position:relative}
+.timeline div::before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;background:var(--red);transform:rotate(45deg)}
+.timeline b{font-family:'Oswald',sans-serif;color:var(--gold);letter-spacing:.05em}
+.timeline p{color:#cfc9ba}
+.album{display:grid;grid-template-columns:300px 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:26px}
+.album .capa img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.album .capa .meta{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.album .capa .meta b{color:var(--ink)}
+.album h3{font-size:1.65rem}
+.album .ano{color:var(--red2);font-family:'Oswald',sans-serif;font-size:1.05rem;letter-spacing:.1em}
+.album .desc{color:#cfc9ba;margin:10px 0 16px}
+.tracks{list-style:none;counter-reset:faixa;columns:2;column-gap:36px}
+.tracks li{counter-increment:faixa;padding:5px 0;border-bottom:1px dotted #2e2e34;break-inside:avoid;display:flex;gap:10px;align-items:baseline}
+.tracks li::before{content:counter(faixa,decimal-leading-zero);font-family:'Oswald',sans-serif;color:var(--muted);font-size:.85rem}
+.tracks .dur{margin-left:auto;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+button.clip-link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:4px 0;min-height:32px}
+button.clip-link:hover{color:var(--red2)}
+button.clip-link .play{color:var(--red2);font-size:.8rem;margin-right:4px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:.92rem;cursor:pointer;border:2px solid var(--red);border-radius:4px;background:var(--red);color:#fff;padding:10px 20px;min-height:44px}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.player{margin-top:18px;border:1px solid var(--line);background:#000}
+.player .bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem}
+.player .bar button{margin-left:auto;background:none;border:2px solid var(--red);color:#fff;border-radius:4px;min-width:44px;min-height:36px;cursor:pointer;font-size:1rem}
+.player .frame{aspect-ratio:16/9}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.outros{margin-top:8px;background:var(--panel);border:1px solid var(--line);padding:22px 24px}
+.outros h3{margin-bottom:12px}
+.outros ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px;color:#cfc9ba}
+.outros b{color:var(--gold);font-family:'Oswald',sans-serif}
+.membros{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.membro{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.membro img{width:100%;height:230px;object-fit:cover;object-position:top center;filter:grayscale(35%)}
+.membro .txt{padding:18px 20px 20px}
+.membro h3{font-size:1.3rem}
+.membro .cargo{color:var(--red2);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:.86rem;margin:3px 0 10px}
+.membro p{color:#cfc9ba;font-size:.95rem}
+.ex{margin-top:26px;background:var(--panel);border:1px solid var(--line);padding:22px 24px}
+.ex h3{margin-bottom:12px}
+.ex ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:7px 28px;color:#cfc9ba}
+.ex b{color:var(--ink)}
+.clipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.clipe{background:var(--panel);border:1px solid var(--line);padding:18px}
+.clipe h3{font-size:1.15rem}
+.clipe .de{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.clipe .thumb{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000;overflow:hidden}
+.clipe .thumb img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.clipe .thumb .tri{position:absolute;inset:0;display:grid;place-items:center}
+.clipe .thumb .tri span{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1.5rem;padding-left:5px;box-shadow:0 4px 22px rgba(0,0,0,.6)}
+.clipe .thumb:hover .tri span{background:var(--red2)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.galeria figure{border:1px solid var(--line);background:var(--panel)}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover}
+.galeria figcaption{padding:9px 12px;font-size:.85rem;color:var(--muted)}
+footer{margin-top:70px;border-top:3px solid var(--red);background:var(--bg2);padding:34px 0 46px;color:var(--muted);font-size:.92rem}
+footer .logo-f{height:52px;width:auto;margin-bottom:16px}
+footer p+p{margin-top:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+footer nav a{border:2px solid var(--red);border-radius:4px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:.84rem;letter-spacing:.07em}
+footer nav a:hover{background:var(--red);color:#fff}
+@media(max-width:820px){.album{grid-template-columns:1fr}.album .capa{max-width:340px}.tracks{columns:1}.nav{justify-content:center}.nav nav{margin-left:0;justify-content:center}.hero{padding-top:266px}.nav .brand img{height:30px}.nav nav a{font-size:.78rem;padding:6px 10px}.stats div{flex-basis:33%}html{scroll-padding-top:256px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#topo" aria-label="Korzus — início"><img src="assets/logo.png" alt="Logo oficial do Korzus"></a>
+    <nav aria-label="Menu principal">
+      <a class="destaque" href="#show-sp">Show em SP</a>
+      <a href="#biografia">Biografia</a>
+      <a href="#discografia">Discografia</a>
+      <a href="#membros">Membros</a>
+      <a href="#videoclipes">Videoclipes</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+  </div>
+</header>
+<main id="topo">
+  <div class="hero">
+    <img class="logo" src="assets/logo.png" alt="KORZUS — logo oficial da banda">
+    <div class="tag">Guerreiros do Metal</div>
+    <p class="sub">Thrash metal brasileiro desde 1983. Formado em São Paulo, o Korzus é um dos pilares do metal nacional — ao lado de Sepultura e Sarcófago — e segue em atividade com nova formação e material inédito em 2026.</p>
+    <figure class="foto">
+      <img src="assets/banda-2026.jpg" alt="Korzus em 2026: Marcello Pompeu, Jean Patton, Rodrigo Oliveira, Jessica Falchi e Dick Siebert">
+      <figcaption>Formação atual do Korzus (2026): Marcello Pompeu, Jean Patton, Rodrigo Oliveira, Jessica Falchi e Dick Siebert.</figcaption>
+    </figure>
+    <div class="stats" role="list" aria-label="Números da banda">
+      <div role="listitem"><b>1983</b><span>Fundação em SP</span></div>
+      <div role="listitem"><b>7</b><span>Álbuns de estúdio*</span></div>
+      <div role="listitem"><b>43</b><span>Anos de estrada</span></div>
+      <div role="listitem"><b>2026</b><span>Nova formação</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:.82rem;margin-top:8px">* Incluindo o EP <em>Pay for Your Lies</em> (1989), listado na discografia oficial da banda.</p>
+  </div>
+
+  <div class="showsp" id="show-sp">
+    <div class="box">
+      <h2>Show em SP — 17 de dezembro de 2026</h2>
+      <div class="bandas">
+        <a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Slayer</a>
+        <a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Kreator</a>
+        <span class="aqui" aria-current="page">Korzus — você está aqui</span>
+      </div>
+      <p>O Korzus abre a noite histórica no <strong>Nubank Parque</strong>, em São Paulo, na quinta-feira <strong>17 de dezembro de 2026</strong>: o Slayer executa o álbum <em>Reign in Blood</em> na íntegra, pelos 40 anos do disco, com o Kreator no meio da noite e os guerreiros paulistanos abrindo os trabalhos.</p>
+      <div class="horarios">
+        <span>Portões <b>17h</b></span>
+        <span>Korzus <b>19h</b></span>
+        <span>Kreator <b>19h50</b></span>
+        <span>Slayer <b>21h05</b></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="biografia">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">01</span><h2>Biografia</h2></div>
+      <div class="lead">
+        <p>O Korzus surgiu em meados de 1983, em São Paulo. A primeira aparição foi em outubro daquele ano, ainda com o nome provisório <strong>Hand of Doom</strong> — tirado de uma música do Black Sabbath — para participar do 1.º Encontro Musical do Colégio Costa Braga. O nome definitivo veio de um lugar improvável: estava escrito, pelo guitarrista Marcos Kekas (da banda Ethan), na porta do armário da casa do baterista Zema. Nascia o <strong>KORZUS</strong>.</p>
+        <p>Em 1985, a banda estreou em vinil na coletânea <em>SP Metal 2</em> (Baratos Afins), com <em>Guerreiros do Metal</em> e <em>Príncipe da Escuridão</em>. <em>Guerreiros do Metal</em> virou hino entre os headbangers da época e projetou o grupo nacionalmente, rendendo o álbum <em>Korzus ao Vivo</em> (1986) — curiosamente, a estreia em disco foi um registro ao vivo, antes mesmo do primeiro álbum de estúdio.</p>
+        <p>De lá para cá, foram sete trabalhos de estúdio, turnês pela Europa e pelos Estados Unidos, Monsters of Rock, Rock in Rio, um livro contando a trajetória (<em>Korzus — Guerreiros do Metal</em>, 2019) e, em 2026, uma nova formação com os guitarristas Jean Patton e Jessica Falchi, estreando com o single e videoclipe <em>No Light Within</em>.</p>
+      </div>
+      <div class="timeline">
+        <div><b>1983</b><p>Fundação em São Paulo, com Marcello Pompeu, Marcello Nicastro, Silvio Golfetti e Maurício “Brian”.</p></div>
+        <div><b>1985–1986</b><p>Estreia na coletânea <em>SP Metal 2</em> com o hino <em>Guerreiros do Metal</em>; lançamento de <em>Korzus ao Vivo</em>.</p></div>
+        <div><b>1987</b><p><em>Sonho Maníaco</em>, primeiro álbum de estúdio, cantado em português. No mesmo ano, a morte do baterista Zema Paes choca a banda e a cena nacional.</p></div>
+        <div><b>1989–1991</b><p>A banda passa a compor em inglês: o EP <em>Pay for Your Lies</em> e o clássico <em>Mass Illusion</em>, de onde sai o primeiro videoclipe, <em>Agony</em>. Em 1992, a primeira turnê internacional pela Europa.</p></div>
+        <div><b>1995–1998</b><p><em>KZS</em>, produzido por Steve Evetts; turnê pelos Estados Unidos ao lado de Biohazard e S.O.D.; destaque nacional no Monsters of Rock de 1998, ao lado de Slayer e Megadeth.</p></div>
+        <div><b>2004–2014</b><p><em>Ties of Blood</em> recoloca a banda no topo da cena nacional, com participações de André Matos e Andreas Kisser. Depois, <em>Discipline of Hate</em> (2010) e <em>Legion</em> (2014), lançados mundialmente pela alemã AFM Records.</p></div>
+        <div><b>2021–2026</b><p>O single <em>You Can’t Stop Me</em> (2021), sobre bullying e conduta humana. Em abril de 2026, nova formação oficializada com Jean Patton (ex-Project46) e Jessica Falchi (ex-Crypta) e o single <em>No Light Within</em>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discografia">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">02</span><h2>Discografia</h2></div>
+      <p class="lead" style="margin-bottom:26px">Os sete trabalhos de estúdio do Korzus, com capa oficial, tracklist completa e o álbum inteiro para ouvir sem sair da página. Faixas com <span style="color:var(--red2)">▶</span> têm videoclipe oficial: clique no nome da música e o clipe abre aqui dentro.</p>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-sonho.jpg" alt="Capa oficial do álbum Sonho Maníaco (1987), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 1987<br>Gravadora: <b>Devil Discos</b><br>7 faixas</p>
+        </div>
+        <div>
+          <span class="ano">1987</span>
+          <h3>Sonho Maníaco</h3>
+          <p class="desc">O primeiro álbum de estúdio, cantado em português e gravado no Guidon Studio, em São Paulo. Thrash cru e satânico, na linha do <em>Hell Awaits</em> do Slayer — com capa assustadora que traz até Freddy Krueger. Foi o único disco com o baterista Zema Paes, morto no mesmo ano.</p>
+          <ol class="tracks">
+            <li><span>Anjo do Mal</span><span class="dur">4:40</span></li>
+            <li><span>Juízo Final</span><span class="dur">4:14</span></li>
+            <li><span>Suicídio</span><span class="dur">5:35</span></li>
+            <li><span>Caminhando nas Trevas</span><span class="dur">5:30</span></li>
+            <li><span>Sonho Maníaco</span><span class="dur">3:37</span></li>
+            <li><span>Guerra Nuclear</span><span class="dur">8:45</span></li>
+            <li><span>Paraíso da Morte</span><span class="dur">8:21</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="aiZqfJJUGnk" data-title="Korzus — Sonho Maníaco (1987) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-pay.jpg" alt="Capa oficial do álbum Pay for Your Lies (1989), do Korzus" loading="lazy">
+          <p class="meta"><b>EP</b> · 1989<br>Gravadora: <b>Devil Discos</b><br>6 faixas</p>
+        </div>
+        <div>
+          <span class="ano">1989</span>
+          <h3>Pay for Your Lies</h3>
+          <p class="desc">A virada para o inglês e para o thrash da Bay Area. EP de seis faixas gravado no Big-Bang Studios, dedicado à memória de Zema, e fechado com o cover de <em>Under the Sun</em>, do Black Sabbath. Silvio Golfetti voltou de uma temporada com o Agent Steel, em Los Angeles, para gravá-lo.</p>
+          <ol class="tracks">
+            <li><span>The Dark Side of the Mind</span><span class="dur">4:12</span></li>
+            <li><span>Brain Wash</span><span class="dur">2:07</span></li>
+            <li><span>Born to Kill</span><span class="dur">3:15</span></li>
+            <li><span>Elm Street</span><span class="dur">1:46</span></li>
+            <li><span>The World Is a Stage</span><span class="dur">2:59</span></li>
+            <li><span>Under the Sun (cover do Black Sabbath)</span><span class="dur">4:50</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="lg2s3IDNebI" data-title="Korzus — Pay for Your Lies (1989) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-mass.jpg" alt="Capa oficial do álbum Mass Illusion (1991), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 1991<br>Gravadora: <b>Devil Discos</b><br>10 faixas</p>
+        </div>
+        <div>
+          <span class="ano">1991</span>
+          <h3>Mass Illusion</h3>
+          <p class="desc">O marco definitivo da banda, produzido por Roger Rocha Moreira (Ultraje a Rigor). Daqui saiu o primeiro videoclipe, <em>Agony</em>, e a primeira turnê europeia, em 1992. No fim de 1991, Silvio Golfetti substituiu Andreas Kisser, de braço fraturado, em shows do Sepultura.</p>
+          <ol class="tracks">
+            <li><button class="clip-link" data-video="y39yXh_IJ6Q" data-title="Korzus — Agony (videoclipe oficial)"><span class="play">▶</span>Agony</button><span class="dur">3:35</span></li>
+            <li><span>Victim of Progress</span><span class="dur">3:03</span></li>
+            <li><span>P.F.Y.L.</span><span class="dur">3:32</span></li>
+            <li><span>Beyond the Limits of Insanity</span><span class="dur">2:47</span></li>
+            <li><span>Unpredictable Disease (instrumental)</span><span class="dur">4:16</span></li>
+            <li><span>Mass Illusion</span><span class="dur">4:44</span></li>
+            <li><span>Kids of the Streets</span><span class="dur">3:32</span></li>
+            <li><span>Blood for Blood</span><span class="dur">2:47</span></li>
+            <li><span>Living in Pain</span><span class="dur">3:11</span></li>
+            <li><span>Raise Your Head</span><span class="dur">2:30</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="sqM53K4Zeho" data-title="Korzus — Mass Illusion (1991) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-kzs.jpg" alt="Capa oficial do álbum KZS (1995), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 1995<br>Gravadora: <b>Devil Discos</b><br>12 faixas</p>
+        </div>
+        <div>
+          <span class="ano">1995</span>
+          <h3>KZS</h3>
+          <p class="desc">Produzido por Steve Evetts (Sepultura, Symphony X, M.O.D., Whiplash, Misfits), o disco mistura o thrash com o groove e o hardcore dos anos 90 — e dividiu opiniões até hoje. <em>Internally</em> e <em>Namesake</em> renderam videoclipes. No ano seguinte, a banda excursionou pelos EUA com Biohazard e S.O.D.</p>
+          <ol class="tracks">
+            <li><button class="clip-link" data-video="ivsUs0om1Pw" data-title="Korzus — Internally (videoclipe oficial)"><span class="play">▶</span>Internally</button><span class="dur">3:18</span></li>
+            <li><span>Sadness</span><span class="dur">2:23</span></li>
+            <li><span>Lost Man</span><span class="dur">3:01</span></li>
+            <li><span>What a Pain!</span><span class="dur">1:00</span></li>
+            <li><span>Shame</span><span class="dur">2:24</span></li>
+            <li><span>BS (A Hole in the Head)</span><span class="dur">1:28</span></li>
+            <li><span>Short Lived</span><span class="dur">2:45</span></li>
+            <li><span>Beware</span><span class="dur">5:09</span></li>
+            <li><span>Cumbacore (R.I.P.)</span><span class="dur">1:59</span></li>
+            <li><span>Namesake</span><span class="dur">2:08</span></li>
+            <li><span>Last Meal</span><span class="dur">3:28</span></li>
+            <li><span>The Boss</span><span class="dur">1:32</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="DH7Sa5O9YRc" data-title="Korzus — KZS (1995) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-ties.jpg" alt="Capa oficial do álbum Ties of Blood (2004), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 2004<br>Gravadora: <b>Hellion / Voice Music</b><br>14 faixas</p>
+        </div>
+        <div>
+          <span class="ano">2004</span>
+          <h3>Ties of Blood</h3>
+          <p class="desc">O retorno ao topo da cena nacional após nove anos sem álbum de estúdio. Participações de peso: André Matos canta em <em>Evil Sight</em> e Andreas Kisser toca em <em>Correria</em>. <em>Guilty Silence</em>, <em>Respect</em> e <em>What Are You Looking For</em> viraram clássicos do set ao vivo.</p>
+          <ol class="tracks">
+            <li><span>Guilty Silence</span><span class="dur">4:09</span></li>
+            <li><span>Respect</span><span class="dur">2:52</span></li>
+            <li><span>What Are You Looking For</span><span class="dur">3:24</span></li>
+            <li><span>Screaming for Death</span><span class="dur">1:36</span></li>
+            <li><span>Never Get Me Down</span><span class="dur">2:57</span></li>
+            <li><span>Punisher</span><span class="dur">3:44</span></li>
+            <li><span>Evil Sight (com André Matos)</span><span class="dur">3:58</span></li>
+            <li><span>Correria (com Andreas Kisser)</span><span class="dur">2:12</span></li>
+            <li><span>Cruelty</span><span class="dur">3:18</span></li>
+            <li><span>Ties of Blood</span><span class="dur">2:47</span></li>
+            <li><span>It Wasn't Me</span><span class="dur">2:40</span></li>
+            <li><span>The Sadist</span><span class="dur">3:45</span></li>
+            <li><span>Who Is Going to Be the Next</span><span class="dur">1:37</span></li>
+            <li><span>Peça Perdão</span><span class="dur">1:52</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="yIshkSWeNlY" data-title="Korzus — Ties of Blood (2004) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-discipline.jpg" alt="Capa oficial do álbum Discipline of Hate (2010), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 2010<br>Gravadora: <b>AFM Records</b><br>13 faixas</p>
+        </div>
+        <div>
+          <span class="ano">2010</span>
+          <h3>Discipline of Hate</h3>
+          <p class="desc">Lançado mundialmente pela alemã AFM Records, é considerado por muitos o trabalho mais polido e profissional da banda. <em>Truth</em> ganhou videoclipe e virou a música mais conhecida do Korzus; <em>I Am Your God</em> também foi clipe. Silvio Golfetti faz uma participação especial no solo de <em>Slavery</em>.</p>
+          <ol class="tracks">
+            <li><span>Discipline of Hate</span><span class="dur">3:55</span></li>
+            <li><button class="clip-link" data-video="rYJIFPFuxQk" data-title="Korzus — Truth (videoclipe oficial)"><span class="play">▶</span>Truth</button><span class="dur">3:38</span></li>
+            <li><span>2012</span><span class="dur">2:43</span></li>
+            <li><span>Raise Your Soul</span><span class="dur">3:05</span></li>
+            <li><span>My Enemy</span><span class="dur">3:36</span></li>
+            <li><span>Revolution</span><span class="dur">3:06</span></li>
+            <li><span>Never Die</span><span class="dur">3:44</span></li>
+            <li><span>Slavery</span><span class="dur">3:52</span></li>
+            <li><span>Last Memories</span><span class="dur">2:56</span></li>
+            <li><span>Under His Command</span><span class="dur">3:31</span></li>
+            <li><span>Reap What You Sow</span><span class="dur">3:50</span></li>
+            <li><span>Hell</span><span class="dur">3:32</span></li>
+            <li><span>Hipocrisia (bônus brasileiro)</span><span class="dur">1:27</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="prR2fLrfDHs" data-title="Korzus — Discipline of Hate (2010) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <article class="album">
+        <div class="capa">
+          <img src="assets/capa-legion.jpg" alt="Capa oficial do álbum Legion (2014), do Korzus" loading="lazy">
+          <p class="meta"><b>Álbum de estúdio</b> · 2014<br>Gravadora: <b>AFM Records</b><br>13 faixas</p>
+        </div>
+        <div>
+          <span class="ano">2014</span>
+          <h3>Legion</h3>
+          <p class="desc">O álbum mais recente de estúdio, também pela AFM, gravado no Mr. Som Studio entre 2013 e 2014. Thrash direto, sem concessões ao groove dos anos 90: <em>Lamb</em>, <em>Vampiro</em>, <em>Bleeding Pride</em> (que ganhou lyric video oficial) e a faixa-título de sete minutos e meio fechando o disco.</p>
+          <ol class="tracks">
+            <li><span>Lifeline</span><span class="dur">4:09</span></li>
+            <li><span>Lamb</span><span class="dur">2:19</span></li>
+            <li><span>Six Seconds</span><span class="dur">4:45</span></li>
+            <li><span>Broken</span><span class="dur">4:16</span></li>
+            <li><span>Vampiro</span><span class="dur">2:31</span></li>
+            <li><span>Die Alone</span><span class="dur">3:39</span></li>
+            <li><span>Apparatus Belli</span><span class="dur">1:15</span></li>
+            <li><span>Time Has Come</span><span class="dur">4:48</span></li>
+            <li><span>Purgatory</span><span class="dur">3:12</span></li>
+            <li><span>Self Hate</span><span class="dur">4:30</span></li>
+            <li><button class="clip-link" data-video="LKqEqL-JsHU" data-title="Korzus — Bleeding Pride (videoclipe oficial)"><span class="play">▶</span>Bleeding Pride</button><span class="dur">3:31</span></li>
+            <li><span>Devil's Head</span><span class="dur">3:29</span></li>
+            <li><span>Legion</span><span class="dur">7:30</span></li>
+          </ol>
+          <div class="acoes">
+            <button class="btn" data-video="QhzhI98zz3s" data-title="Korzus — Legion (2014) · Álbum completo">▶ Ouvir álbum completo</button>
+          </div>
+          <div class="player-slot"></div>
+        </div>
+      </article>
+
+      <div class="outros">
+        <h3>Outros lançamentos</h3>
+        <ul>
+          <li><b>1985</b> — SP Metal 2 (coletânea, com Guerreiros do Metal)</li>
+          <li><b>1986</b> — Korzus ao Vivo (ao vivo)</li>
+          <li><b>2000</b> — Live at Monsters of Rock (ao vivo)</li>
+          <li><b>2006</b> — Video História (DVD, 29 faixas)</li>
+          <li><b>2020</b> — Korzus no Estúdio Showlivre (ao vivo)</li>
+          <li><b>2021</b> — You Can't Stop Me (single)</li>
+          <li><b>2026</b> — No Light Within (single)</li>
+          <li><b>2026</b> — Blind Deaf Mute (single)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="membros">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">03</span><h2>Membros</h2></div>
+      <p class="lead" style="margin-bottom:26px">A formação atual, oficializada em 2 de abril de 2026: a cozinha histórica de Pompeu, Dick e Rodrigo, com sangue novo nas guitarras.</p>
+      <div class="membros">
+        <article class="membro">
+          <img src="assets/pompeu.jpg" alt="Marcello Pompeu, vocalista do Korzus" loading="lazy">
+          <div class="txt">
+            <h3>Marcello Pompeu</h3>
+            <p class="cargo">Vocal · 1983–hoje · Fundador</p>
+            <p>A voz e o rosto do Korzus desde o primeiro ensaio. Pompeu fundou a banda ainda adolescente, cantou em português no <em>Sonho Maníaco</em>, liderou a virada para o inglês e nunca saiu do posto em mais de quatro décadas — é o único integrante presente em todos os discos e em todas as formações. Seu vocal rasgado, na escola de Tom Araya, é a assinatura sonora da banda.</p>
+          </div>
+        </article>
+        <article class="membro">
+          <img src="assets/dick.jpg" alt="Dick Siebert, baixista do Korzus" loading="lazy">
+          <div class="txt">
+            <h3>Dick Siebert</h3>
+            <p class="cargo">Baixo · 1984–hoje</p>
+            <p>Entrou em 1984 e virou a outra metade da espinha dorsal do Korzus. Além do baixo, Dick assina composições em toda a discografia e cuidou da parte visual da banda em vários lançamentos — inclusive a arte e a fotografia do EP <em>Pay for Your Lies</em>. É dele a ex-namorada que gravou os “ruídos” da introdução de <em>Paraíso da Morte</em>, lenda do <em>Sonho Maníaco</em>.</p>
+          </div>
+        </article>
+        <article class="membro">
+          <img src="assets/rodrigo.jpg" alt="Rodrigo Oliveira, baterista do Korzus" loading="lazy">
+          <div class="txt">
+            <h3>Rodrigo Oliveira</h3>
+            <p class="cargo">Bateria · 1997–hoje</p>
+            <p>Assumiu as baquetas em 1997, a tempo do Monsters of Rock de 1998, e encerrou a histórica rotatividade de bateristas da banda. O pedal duplo preciso de Rodrigo sustenta a fase mais profissional do Korzus, de <em>Ties of Blood</em> ao <em>Legion</em>. Também toca no Armored Dawn e co-assina o single <em>You Can’t Stop Me</em>.</p>
+          </div>
+        </article>
+        <article class="membro">
+          <img src="assets/jean.jpg" alt="Jean Patton, guitarrista do Korzus" loading="lazy">
+          <div class="txt">
+            <h3>Jean Patton</h3>
+            <p class="cargo">Guitarra · 2026–hoje</p>
+            <p>Ex-Project46, Jean já acompanhava o Korzus como músico de apoio em turnês desde 2022 antes de ser efetivado em 2026. Produziu o single <em>No Light Within</em> e co-dirigiu o videoclipe, trazendo técnica moderna e peso contemporâneo para o thrash clássico da banda.</p>
+          </div>
+        </article>
+        <article class="membro">
+          <img src="assets/jessica.jpg" alt="Jessica Falchi, guitarrista do Korzus" loading="lazy">
+          <div class="txt">
+            <h3>Jessica Falchi</h3>
+            <p class="cargo">Guitarra · 2026–hoje</p>
+            <p>Ex-Crypta e com carreira solo como Falchi, Jessica foi anunciada em abril de 2026 como a nova guitarrista do Korzus, estreando já no single e no clipe de <em>No Light Within</em> — que também co-dirigiu. A chegada dela, ao lado de Jean Patton, marca a renovação criativa que a banda buscava após as saídas de Antônio Araújo (2024) e Heros Trench (2025).</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="ex">
+        <h3>Ex-integrantes</h3>
+        <ul>
+          <li><b>Silvio Golfetti</b> — guitarra (1983–2008), fundador; tocou com Agent Steel e substituiu Andreas Kisser no Sepultura</li>
+          <li><b>Marcello Nicastro “NICA”</b> — guitarra (1983–1994), fundador</li>
+          <li><b>Eduardo Toperman</b> — guitarra (1984–1987)</li>
+          <li><b>Marcelo “Soldado” Nejen</b> — guitarra (1994–1998)</li>
+          <li><b>Heros Trench</b> — guitarra (1998–2025), 27 anos de banda</li>
+          <li><b>Antônio Araújo</b> — guitarra (2008–2024), hoje no Matanza Ritual</li>
+          <li><b>Maurício “Brian”</b> — bateria (1983–1986), fundador</li>
+          <li><b>Zema Paes</b> — bateria (1987–1988), gravou o <em>Sonho Maníaco</em></li>
+          <li><b>Roberto “Betão” Sileci</b> — bateria (1988–1993), formação clássica do <em>Mass Illusion</em></li>
+          <li><b>Ricardo Confessori</b> — bateria (1993), depois Angra e Shaman</li>
+          <li><b>Fernando Schaefer</b> — bateria (1993–1997), gravou o <em>KZS</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="videoclipes">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">04</span><h2>Videoclipes</h2></div>
+      <p class="lead" style="margin-bottom:26px">Os clipes oficiais do canal da banda e das gravadoras. Clique e assista aqui dentro, sem sair do site.</p>
+      <div class="clipes" id="lista-clipes"></div>
+      <div class="player-slot" id="clipe-player" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">05</span><h2>Galeria</h2></div>
+      <div class="galeria">
+        <figure><img src="assets/banda-2026.jpg" alt="Korzus, formação de 2026" loading="lazy"><figcaption>Formação atual (2026)</figcaption></figure>
+        <figure><img src="assets/capa-sonho.jpg" alt="Capa de Sonho Maníaco" loading="lazy"><figcaption>Sonho Maníaco (1987)</figcaption></figure>
+        <figure><img src="assets/capa-mass.jpg" alt="Capa de Mass Illusion" loading="lazy"><figcaption>Mass Illusion (1991)</figcaption></figure>
+        <figure><img src="assets/capa-ties.jpg" alt="Capa de Ties of Blood" loading="lazy"><figcaption>Ties of Blood (2004)</figcaption></figure>
+        <figure><img src="assets/capa-discipline.jpg" alt="Capa de Discipline of Hate" loading="lazy"><figcaption>Discipline of Hate (2010)</figcaption></figure>
+        <figure><img src="assets/capa-legion.jpg" alt="Capa de Legion" loading="lazy"><figcaption>Legion (2014)</figcaption></figure>
+        <figure><img src="assets/pompeu.jpg" alt="Marcello Pompeu ao vivo" loading="lazy"><figcaption>Marcello Pompeu</figcaption></figure>
+        <figure><img src="assets/jessica.jpg" alt="Jessica Falchi" loading="lazy"><figcaption>Jessica Falchi</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-f" src="assets/logo.png" alt="Logo oficial do Korzus">
+    <nav aria-label="Bandas do show em São Paulo">
+      <a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Slayer</a>
+      <a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Kreator</a>
+      <a href="#topo">Korzus</a>
+      <a href="https://www.korzus.com.br" target="_blank" rel="noopener">Site oficial da banda</a>
+      <a href="https://www.youtube.com/@korzus_official" target="_blank" rel="noopener">YouTube oficial</a>
+    </nav>
+    <p>Site de fã, sem vínculo oficial com a banda. Os videoclipes são incorporados dos canais oficiais do Korzus e de suas gravadoras (AFM Records) no YouTube; os álbuns completos são incorporados de vídeos públicos do YouTube e pertencem aos seus respectivos detentores de direitos.</p>
+    <p><em>Fan site, not affiliated with the band. Music videos are embedded from Korzus’ and its labels’ official YouTube channels; full albums are embedded from public YouTube videos and belong to their respective rights holders.</em></p>
+    <p>Fontes: Wikipedia, Encyclopaedia Metallum (Metal Archives), site oficial korzus.com.br e canal oficial da banda no YouTube.</p>
+  </div>
+</footer>
+
+<script>
+var CLIPES=[
+ {id:"UL4NXkeFKz8",t:"No Light Within",de:"Single de 2026 · estreia da nova formação, com Jean Patton e Jessica Falchi"},
+ {id:"CSPKFQK3G1w",t:"Blind Deaf Mute",de:"Single de 2026 · canal oficial da banda"},
+ {id:"eaoZ8GSfJmo",t:"You Can't Stop Me",de:"Single de 2021 · direção de Léo Liberti, sobre bullying e conduta humana"},
+ {id:"rYJIFPFuxQk",t:"Truth",de:"Discipline of Hate (2010) · o clipe mais visto da banda"},
+ {id:"upxIRtdAubg",t:"I Am Your God",de:"Era Discipline of Hate (2011) · canal oficial da banda"},
+ {id:"LKqEqL-JsHU",t:"Bleeding Pride",de:"Legion (2014) · lyric video oficial da AFM Records"},
+ {id:"ivsUs0om1Pw",t:"Internally",de:"KZS (1995) · videoclipe da era Steve Evetts"},
+ {id:"y39yXh_IJ6Q",t:"Agony",de:"Mass Illusion (1991) · o primeiro videoclipe da banda"}
+];
+var lista=document.getElementById('lista-clipes');
+CLIPES.forEach(function(c){
+  var d=document.createElement('article');d.className='clipe';
+  d.innerHTML='<h3>'+c.t+'</h3><p class="de">'+c.de+'</p>'+
+    '<button class="thumb" data-video="'+c.id+'" data-title="Korzus — '+c.t+' (videoclipe oficial)" data-slot="clipe-player" aria-label="Assistir ao videoclipe oficial de '+c.t+'">'+
+    '<img src="https://i.ytimg.com/vi/'+c.id+'/hqdefault.jpg" alt="Miniatura do videoclipe oficial de '+c.t+'" loading="lazy">'+
+    '<span class="tri"><span>▶</span></span></button>';
+  lista.appendChild(d);
+});
+
+var aberto=null;
+function fechar(){
+  if(aberto){aberto.innerHTML='';aberto=null;}
+}
+function abrir(slot,id,titulo){
+  if(aberto===slot && slot.dataset.video===id){fechar();return;}
+  fechar();
+  slot.dataset.video=id;
+  slot.innerHTML='<div class="player"><div class="bar"><span>'+titulo+'</span>'+
+    '<button type="button" aria-label="Fechar vídeo">✕</button></div>'+
+    '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+titulo+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+  slot.querySelector('.bar button').addEventListener('click',fechar);
+  aberto=slot;
+  slot.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-video]');
+  if(!b)return;
+  var slot;
+  if(b.dataset.slot){slot=document.getElementById(b.dataset.slot);}
+  else{
+    var album=b.closest('.album');
+    slot=album?album.querySelector('.player-slot'):null;
+  }
+  if(slot)abrir(slot,b.dataset.video,b.dataset.title||'Korzus');
+});
+</script>
+</body>
+</html>
